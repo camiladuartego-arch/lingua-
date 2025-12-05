@@ -1,0 +1,303 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://camiladu.app.n8n.cloud/webhook/941e64eb-0f38-43e9-b00d-37b59ffb282f/chat'
+	});
+</script><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinguaLab · Plataforma de prácticas multilingües</title>
+  <style>
+    :root{
+      --bg:#0b1220; /* fondo general */
+      --panel:#0f1724; /* tarjetas / paneles */
+      --ink:#e6eef8; /* texto principal */
+      --muted:#9fb0c8; /* texto secundario */
+      --accent:#2dd4bf; /* acento teal */
+      --accent-2:#60a5fa; /* acento azul suave */
+      --glass:rgba(255,255,255,0.04);
+      --radius:14px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,var(--bg),#061022);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Layout */
+    .wrap{max-width:var(--container);margin:0 auto;padding:28px}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,18,32,0.6), rgba(11,18,32,0.45));border-bottom:1px solid rgba(255,255,255,0.03);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#042029}
+    .site-title{font-weight:700;font-size:16px}
+    .site-sub{font-size:12px;color:var(--muted)}
+
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-size:14px}
+    nav a:hover{background:var(--glass);color:var(--ink)}
+
+    /* Mobile menu */
+    .menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px;color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:56px 0}
+    .badge{display:inline-block;background:rgba(45,212,191,0.12);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+    .h1{font-size:34px;font-weight:800;margin:14px 0;color:var(--ink)}
+    .lead{color:var(--muted);font-size:15px;margin-bottom:22px}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#012024;padding:12px 16px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--ink)}
+
+    /* Card */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:20px;border-radius:var(--radius)}
+
+    /* Servicios */
+    #servicios{padding:36px 0}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .chip{display:inline-block;background:rgba(96,165,250,0.08);color:var(--accent-2);padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;margin-right:8px}
+
+    /* Metodologia */
+    #metodologia{padding:36px 0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .step h4{margin:8px 0 6px}
+    .step p{color:var(--muted);font-size:14px}
+
+    /* Clientes */
+    #clientes{padding:36px 0}
+    .clients-note{color:var(--muted);margin-bottom:12px}
+
+    /* FAQ */
+    #faq{padding:36px 0}
+    details{background:var(--panel);padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.02)}
+    summary{font-weight:700;cursor:pointer}
+    details p{color:var(--muted);margin:8px 0 0}
+
+    /* Contacto */
+    #contacto{padding:36px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .mail-btn{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 16px;border-radius:10px;color:var(--ink)}
+    form.example{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:var(--ink)}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.25)}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:36px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .services-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width:480px){
+      .steps{grid-template-columns:1fr}
+      .h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">LL</div>
+        <div>
+          <div class="site-title">LinguaLab · Profesor de Idiomas</div>
+          <div class="site-sub">Prácticas para estudiantes internacionales</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <ul id="navList">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#metodologia">Metodología</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">Intercambio · Online</span>
+        <h1 class="h1">LinguaLab — Prácticas multilingües para estudiantes de intercambio</h1>
+        <p class="lead">Apoyo estructurado para estudiantes universitarios internacionales: retos semanales, sesiones de tutoría y materiales diseñados para acelerar la fluidez comunicativa y la integración académica.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:camiladuartegomez@gmail.com?subject=Interés%20en%20LinguaLab">Contactar por email</a>
+          <a class="btn ghost" href="#servicios">Ver servicios</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Ejemplo: proyecto piloto disponible para grupos de intercambio universitario.</div>
+      </div>
+
+      <aside class="panel">
+        <h3 style="margin-top:0">Reserva rápida</h3>
+        <p class="muted">Envíanos un correo con tu interés y coordinamos una sesión introductoria.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">Conversación</span>
+          <span class="chip">Tutoría</span>
+          <span class="chip">Evaluación</span>
+        </div>
+
+        <div style="margin-top:18px">
+          <strong style="display:block">Profesor:</strong>
+          <div class="muted">Profesor de idiomas — Especialista en intercambios universitarios</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <p class="muted">Diseñados para estudiantes de intercambio que necesitan práctica rápida, relevante y contextualizada.</p>
+      <div class="services-grid" style="margin-top:18px">
+        <div class="service">
+          <h3>Retos semanales de conversación</h3>
+          <p class="muted">Actividades guiadas para practicar situaciones reales (clase, tutoría, vida universitaria). Enfocado en fluidez y confianza oral.</p>
+          <div style="margin-top:8px"><span class="chip">Fluidez</span><span class="chip">Interacción</span></div>
+        </div>
+
+        <div class="service">
+          <h3>Preparación para intercambio</h3>
+          <p class="muted">Guías y sesiones preparatorias para procesos de intercambio: frases clave, protocolos académicos y estrategias de adaptación cultural.</p>
+          <div style="margin-top:8px"><span class="chip">Adaptación</span><span class="chip">Protocolos</span></div>
+        </div>
+
+        <div class="service">
+          <h3>Tutorías personalizadas</h3>
+          <p class="muted">Sesiones 1:1 enfocadas en necesidades puntuales: pronunciación, redacción académica o preparación de presentaciones.</p>
+          <div style="margin-top:8px"><span class="chip">1:1</span><span class="chip">Pronunciación</span></div>
+        </div>
+
+        <div class="service">
+          <h3>Materiales y prácticas autónomas</h3>
+          <p class="muted">Paquetes de lectura, ejercicios de escucha y rutinas semanales para fortalecer el aprendizaje independiente.</p>
+          <div style="margin-top:8px"><span class="chip">Lectura</span><span class="chip">Escucha</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <h2>Metodología</h2>
+      <p class="muted">Proceso claro, basado en objetivos comunicativos y adaptación a la realidad del intercambio.</p>
+      <div class="steps" style="margin-top:16px">
+        <div class="step">
+          <div style="font-size:18px;font-weight:800;color:var(--accent)">1</div>
+          <h4>Diagnóstico inicial</h4>
+          <p>Breve evaluación oral y escrita para identificar puntos fuertes y áreas de mejora.</p>
+        </div>
+        <div class="step">
+          <div style="font-size:18px;font-weight:800;color:var(--accent)">2</div>
+          <h4>Plan personalizado</h4>
+          <p>Ruta de trabajo con metas semanales y recursos adecuados al nivel y objetivo del estudiante.</p>
+        </div>
+        <div class="step">
+          <div style="font-size:18px;font-weight:800;color:var(--accent)">3</div>
+          <h4>Implementación</h4>
+          <p>Retos, tutorías y materiales aplicados en contextos reales y simulados.</p>
+        </div>
+        <div class="step">
+          <div style="font-size:18px;font-weight:800;color:var(--accent)">4</div>
+          <h4>Seguimiento</h4>
+          <p>Evaluación periódica y ajuste de plan para garantizar progreso continuo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="clientes">
+      <h2>Clientes y público objetivo</h2>
+      <p class="clients-note">Trabajo con estudiantes universitarios en programas de intercambio y oficinas de movilidad académica que buscan acompañamiento práctico y contextualizado.</p>
+      <div class="panel">
+        <p class="muted">Si representas una oficina de intercambio o un centro de idiomas y quieres evaluar un piloto para tus estudiantes, escríbeme a <a href="mailto:camiladuartegomez@gmail.com">camiladuartegomez@gmail.com</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué duración tienen las tutorías?</summary>
+        <p>Las tutorías suelen durar entre 45 y 60 minutos, según el objetivo definido en el plan personalizado.</p>
+      </details>
+      <details>
+        <summary>¿Puedo inscribirme si ya estoy en el país de intercambio?</summary>
+        <p>Sí. Los programas están diseñados para ser útiles tanto antes como durante la estancia de intercambio.</p>
+      </details>
+      <details>
+        <summary>¿Ofrecen certificación o constancia de participación?</summary>
+        <p>Se puede emitir una constancia de participación para los estudiantes que completen el ciclo de retos y tutorías. Coordinar por email.</p>
+      </details>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="muted">Para consultas o solicitar un piloto escribe a:</p>
+          <p style="margin:8px 0"><strong>camiladuartegomez@gmail.com</strong></p>
+          <a class="mail-btn" href="mailto:camiladuartegomez@gmail.com?subject=Solicitud%20Piloto%20LinguaLab">Enviar email</a>
+
+          <div style="margin-top:18px;color:var(--muted)">
+            <p style="margin:0 0 8px 0">Formulario de ejemplo (no envía datos):</p>
+            <form class="example" onsubmit="event.preventDefault();alert('Este es un ejemplo. Envía tu email a camiladuartegomez@gmail.com');">
+              <input type="text" placeholder="Nombre" required />
+              <input type="email" placeholder="Correo electrónico" required />
+              <select>
+                <option>Interés: Retos / Tutoría / Piloto</option>
+                <option>Retos semanales</option>
+                <option>Tutoría 1:1</option>
+                <option>Piloto para oficina</option>
+              </select>
+              <textarea rows="4" placeholder="Mensaje / breve descripción"></textarea>
+              <button class="btn" type="submit">Enviar (ejemplo)</button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h4 style="margin-top:0">¿Necesitas más información?</h4>
+          <p class="muted">Escríbeme directamente o solicita una reunión introductoria por email. Las plazas para pilotos son limitadas.</p>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Profesor de idiomas · Especialista en intercambios universitarios</div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap" style="padding:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>© LinguaLab — Profesor de Idiomas</div>
+          <div style="color:var(--muted);font-size:13px">Contacto: <a href="mailto:camiladuartegomez@gmail.com">camiladuartegomez@gmail.com</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      if(navList.style.display==='flex'){navList.style.display='none'}else{navList.style.display='flex';navList.style.flexDirection='column';navList.style.background='rgba(11,18,32,0.6)';navList.style.padding='12px';navList.style.borderRadius='10px'}
+    });
+
+    // Scroll suave para anclas
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
